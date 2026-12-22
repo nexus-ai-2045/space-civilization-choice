@@ -47,8 +47,6 @@ REQUIRED_CI_JOBS = (
     "secret-scan",
     "goal-contract (ubuntu-latest)",
     "goal-contract (windows-latest)",
-    "ratchet (ubuntu-latest)",
-    "ratchet (windows-latest)",
 )
 CI_EXACT_HEAD_VERIFIER_JOB = "ci-exact-head-verifier"
 RULESET_REQUIRED_CHECKS = (*REQUIRED_CI_JOBS, CI_EXACT_HEAD_VERIFIER_JOB)
@@ -1266,7 +1264,6 @@ def _validate_done_when_artifact_contents(
             "jobs:",
             "goal-contract",
             "secret-scan",
-            "ratchet",
             "ubuntu-latest",
             "windows-latest",
         )

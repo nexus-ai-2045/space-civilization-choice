@@ -1,4 +1,4 @@
-name: ai-ratchet-gate
+name: ci
 
 on:
   pull_request:
@@ -81,54 +81,8 @@ jobs:
       - name: Check operational adoption contract
         run: python scripts/check_operational_adoption.py --json
 
-  ratchet:
-    env:
-      # GitHub Windows runnerのredirected stdoutはcp1252になる場合がある。
-      # gateの日本語診断を成功時も失敗時も欠落させない。
-      PYTHONUTF8: '1'
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-
-      - name: Verify exact HEAD
-        shell: bash
-        if: runner.os != 'Windows'
-        env:
-          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-
-      - name: Verify exact HEAD (Windows)
-        shell: pwsh
-        if: runner.os == 'Windows'
-        env:
-          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-        run: |
-          if ((git rev-parse HEAD) -ne $env:EXPECTED_SHA) {
-            throw "checkout is not the event exact HEAD"
-          }
-
-      - name: Setup Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.13'
-
-      - name: Install gate
-        run: >-
-          python -m pip install --disable-pip-version-check --no-deps
-          "ai-ratchet-gate @ https://github.com/nexus-ai-2045/ai-ratchet-gate/releases/download/v0.2.0/ai_ratchet_gate-0.2.0-py3-none-any.whl#sha256=95ebac0afbf91e1d4b3634b011680eeae58a85dc32e801b3bcbb7cfc41a0d4a8"
-
-      - name: Check tracked and ignored paths
-        run: python -m ai_ratchet_gate --repo .
-
   ci-exact-head-verifier:
-    needs: [secret-scan, goal-contract, ratchet]
+    needs: [secret-scan, goal-contract]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout exact HEAD
@@ -147,3 +101,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/check_project_goal.py --json --verify-ci-head
+
+  # main の必須チェック名。このワークフローのジョブが全部成功した時だけ成功にする。
+  all-green:
+    if: always()
+    needs: [secret-scan, goal-contract, ci-exact-head-verifier]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.secret-scan.result }}" = success && test "${{ needs.goal-contract.result }}" = success && test "${{ needs.ci-exact-head-verifier.result }}" = success

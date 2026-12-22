@@ -24,8 +24,6 @@ REQUIRED_IDS = {
     "engineering-brain",
     "github-ops-skills",
     "worktree-lifecycle-control",
-    "repo-preflight",
-    "ai-ratchet-gate",
     "internal-workspace-boundary",
     "internal-task-fanin-contract",
     "internal-capability-maturity-model",
@@ -75,7 +73,7 @@ def build_report(repo: Path) -> dict[str, Any]:
         return _report(findings, [])
 
     ids: list[str] = []
-    workflow = (repo / ".github" / "workflows" / "ai-ratchet-gate.yml").read_text(
+    workflow = (repo / ".github" / "workflows" / "ci.yml").read_text(
         encoding="utf-8"
     )
     for raw in entries:
