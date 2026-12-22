@@ -51,27 +51,6 @@
       "drift_policy": "scanはcleanup許可に昇格しない。削除は別の人間承認を要する"
     },
     {
-      "id": "repo-preflight",
-      "source_visibility": "public",
-      "repository_url": "https://github.com/nexus-ai-2045/repo-preflight",
-      "adoption_level": "operator_gate",
-      "reviewed_revision": "35a06cc4264423951195c54ae057d82fff360c8f",
-      "contract": "push、PR、merge、公開前のfail-closed検査",
-      "evidence_paths": ["PREFLIGHT.md", "docs/OPERATIONS.md"],
-      "drift_policy": "intentごとに再実行し、needs_human_inputまたはblockedなら停止する"
-    },
-    {
-      "id": "ai-ratchet-gate",
-      "source_visibility": "public",
-      "repository_url": "https://github.com/nexus-ai-2045/ai-ratchet-gate",
-      "adoption_level": "enforced_ci",
-      "release": "v0.2.0",
-      "artifact_sha256": "95ebac0afbf91e1d4b3634b011680eeae58a85dc32e801b3bcbb7cfc41a0d4a8",
-      "contract": "trackedかつignoredの新規矛盾をrequired CI contextで拒否する",
-      "evidence_paths": [".github/workflows/ai-ratchet-gate.yml", ".ai-ratchet-gate/baseline.txt"],
-      "drift_policy": "releaseとhashを固定し、baseline更新は人間レビューを要する"
-    },
-    {
       "id": "internal-workspace-boundary",
       "source_visibility": "private_internal",
       "adoption_level": "design_reference",

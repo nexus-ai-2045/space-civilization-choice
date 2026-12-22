@@ -63,4 +63,4 @@ docs/
 - schema validation、property test、replay testをコアに置く
 - UIはキーボード操作、見出し構造、色以外の識別、reduced motionを満たす
 - 外部URL、論文要約、LLM出力を未信頼入力として扱う
-- CIはsecret scan、tracked-and-ignored検査、Markdown link、unit test、buildを段階的に追加する
+- CIはsecret scan、Markdown link、unit test、buildを段階的に追加する
