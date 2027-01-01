@@ -1300,16 +1300,14 @@ class ProjectGoalContractTest(unittest.TestCase):
                 "secret-scan",
                 "goal-contract (ubuntu-latest)",
                 "goal-contract (windows-latest)",
-                "ratchet (ubuntu-latest)",
-                "ratchet (windows-latest)",
             ),
         )
 
     def test_ci_workflow_uses_independent_post_ci_verifier(self) -> None:
-        workflow = (ROOT / ".github/workflows/ai-ratchet-gate.yml").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("--static-ci", workflow)
         self.assertIn("ci-exact-head-verifier:", workflow)
-        self.assertIn("needs: [secret-scan, goal-contract, ratchet]", workflow)
+        self.assertIn("needs: [secret-scan, goal-contract]", workflow)
         self.assertIn("--verify-ci-head", workflow)
         self.assertNotIn(MODULE.CI_EXACT_HEAD_VERIFIER_JOB, MODULE.REQUIRED_CI_JOBS)
 
@@ -1346,8 +1344,6 @@ class ProjectGoalContractTest(unittest.TestCase):
                     {
                         "secret-scan",
                         "goal-contract",
-                        "ratchet (ubuntu-latest)",
-                        "ratchet (windows-latest)",
                     }
                 ),
             )

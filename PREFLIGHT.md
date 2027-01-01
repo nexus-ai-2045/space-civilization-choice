@@ -2,6 +2,8 @@
 
 # 公開変更のpreflight記録
 
+> 2026-12-22 から、このリポジトリでは repo-preflight と AI Ratchet Gate を使っていません。以下は当時の記録です。
+
 - base: `origin/main@80df47f1115e1119a6ad62e548ae83420c36f5a5`
 - 対象: PR #3 に CI-001 一次証拠を追加（PUBLIC-001 / BRANCH-001 / MVP完了は主張しない）
 - 確認日時: `2026-08-28`

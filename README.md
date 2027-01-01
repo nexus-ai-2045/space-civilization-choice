@@ -162,9 +162,6 @@ npm run build
 Pop-Location
 py -3.13 scripts/run_hackathon_demo.py
 py -3.13 scripts/check_operational_adoption.py --json
-
-$ratchet = Join-Path $env:APPDATA 'Python\Python313\Scripts\ai-ratchet-gate.exe'
-& $ratchet --repo .
 ```
 
 fixture runnerはmanifest、4件のevent、event log hash、canonical output hash、model_internal

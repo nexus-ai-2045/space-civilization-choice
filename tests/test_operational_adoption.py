@@ -21,15 +21,14 @@ class OperationalAdoptionTest(unittest.TestCase):
     def test_repository_contract_is_valid(self) -> None:
         report = MODULE.build_report(ROOT)
         self.assertTrue(report["contract_valid"], report["findings"])
-        self.assertEqual(report["counts"]["enforced_ci"], 1)
-        self.assertEqual(report["counts"]["operator_gate"], 3)
+        self.assertEqual(report["counts"]["enforced_ci"], 0)
+        self.assertEqual(report["counts"]["operator_gate"], 2)
 
     def test_private_source_identity_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             repo = Path(temp_dir)
             shutil.copytree(ROOT / "ops", repo / "ops")
             shutil.copytree(ROOT / ".github", repo / ".github")
-            shutil.copytree(ROOT / ".ai-ratchet-gate", repo / ".ai-ratchet-gate")
             for relative in (
                 "PROJECT_GOAL.md",
                 "PROJECT_SSOT.md",
